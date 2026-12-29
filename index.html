@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papillon — مفهوم تصميم مبدئي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f7f3ec;color:#1c1a17}
+.demo{background:#1c1a17;color:#e8dcc3;text-align:center;padding:9px;font-size:13px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#fffdf8;border-bottom:1px solid #e3d9c6;position:sticky;top:0;z-index:5}
+.logo{font-size:26px;letter-spacing:6px}.cartbtn{background:#1c1a17;color:#fff;border:0;padding:10px 16px;border-radius:99px;cursor:pointer}
+.hero{padding:44px 20px;text-align:center;background:linear-gradient(160deg,#efe6d4,#f7f3ec)}
+.hero h1{font-size:34px;margin:8px 0}.hero p{color:#6b6252;max-width:560px;margin:auto;line-height:1.9}
+.fixes{max-width:900px;margin:24px auto;padding:0 16px}.fixes h2{text-align:center}
+.fixgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.fix{background:#fff;border:1px solid #e3d9c6;border-radius:14px;padding:16px;line-height:1.8;font-size:14px}
+.fix b{color:#8a6d2f}.bad{color:#b3261e;text-decoration:line-through}.good{color:#1e7a34;font-weight:bold}
+.filters{text-align:center;padding:10px}.filters button{margin:4px;padding:9px 16px;border-radius:99px;border:1px solid #c9b98f;background:#fff;cursor:pointer}
+.filters button.on{background:#1c1a17;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;max-width:1000px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e9e0cd}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#efe6d4}
+.card .b{padding:12px}.brand{font-size:11px;letter-spacing:2px;color:#8a6d2f}.name{font-weight:bold;margin:4px 0;min-height:42px}
+.price{font-size:17px}.ship{font-size:12px;color:#1e7a34;margin-top:4px}
+.card button{width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:#1c1a17;color:#fff;cursor:pointer}
+.trust{max-width:900px;margin:20px auto;padding:20px;background:#fff;border-radius:16px;line-height:2;text-align:center}
+footer{padding:28px 18px;text-align:center;color:#6b6252;font-size:13px;line-height:1.9}
+dialog{border:0;border-radius:18px;max-width:420px;width:92%;padding:0}dialog img{width:100%;aspect-ratio:1;object-fit:cover}
+.qv{padding:18px;line-height:1.9}.qv a{color:#8a6d2f}
+#drawer{position:fixed;inset-inline-end:0;top:0;height:100%;width:min(340px,90%);background:#fff;z-index:9;transform:translateX(-110%);transition:.3s;padding:20px;box-shadow:0 0 40px #0003}
+#drawer.open{transform:none}.row{display:flex;justify-content:space-between;margin:10px 0}
+</style></head><body>
+<div class="demo">مفهوم تصميم مبدئي تجريبي — ليس المتجر الرسمي · الأسعار والصور من papillon.com.sa للعرض فقط</div>
+<header><div class="logo">PAPILLON</div><button class="cartbtn" onclick="toggleCart()">السلة (<span id="count">0</span>)</button></header>
+<section class="hero"><div style="letter-spacing:3px;color:#8a6d2f">بوتيك فاخر — الرياض منذ 2017</div>
+<h1>عطور نيش تليق بمكانة بابيون</h1>
+<p>نفس منتجاتكم وأسعاركم الحقيقية، لكن ببطاقات نظيفة وحساب خصم صحيح ومعلومات شحن وتواصل موحّدة — بدون أخطاء القالب التي تظهر اليوم لعملائكم.</p></section>
+
+<section class="fixes"><h2>ما تم إصلاحه في هذا المفهوم</h2><div class="fixgrid">
+<div class="fix"><b>بطاقات المجموعات</b><br><span class="bad">$00 Product Title 3 colors</span><br>← <span class="good">اسم المنتج الحقيقي وسعره</span> كما في بطاقات TOLA بالأسفل.</div>
+<div class="fix"><b>حساب الخصم</b><br><span class="bad">Save -1,659.00 SAR (%)</span> و<span class="bad">Save 0.00 SAR (0%)</span><br>← <span class="good">لا شارة خصم إلا عند وجود خصم حقيقي</span>، والسعر كما هو.</div>
+<div class="fix"><b>شارة الشحن</b><br><span class="bad">Free Shipping on Orders ₹499+ · COD Available</span><br>← <span class="good">توصيل الرياض 1–3 أيام عمل</span> حسب سياستكم، وبدون ادعاء دفع عند الاستلام غير مذكور بالشروط.</div>
+<div class="fix"><b>التواصل والاستلام</b><br>بريد واحد موحّد وموقع استلام واحد واضح بدل بريدين وثلاثة مواقع متناقضة — <i>يُثبَّت بعد تأكيدكم</i>.</div>
+</div></section>
+
+<div class="filters" id="filters"></div>
+<main class="grid" id="grid"></main>
+
+<section class="trust">
+<b>معلومات موحّدة كما في سياساتكم الحالية</b><br>
+التوصيل: الرياض 1–3 أيام عمل · باقي السعودية 2–7 · دول الخليج 7–10<br>
+الإرجاع خلال 3 أيام والاستبدال خلال 7 أيام للمنتج غير المستخدم · تقسيط Tabby وTamara عند الدفع<br>
+<span style="color:#8a6d2f">ميزة مقترحة:</span> اختبار اختيار عطر قصير يرشّح من منتجاتكم الحقيقية — تُنفَّذ بعد اعتمادكم.
+</section>
+<footer>مفهوم مبدئي للعرض فقط، ليس المتجر الرسمي ولا تتم فيه عمليات شراء حقيقية.<br>
+المنتجات والأسعار والصور من <a href="https://papillon.com.sa/">papillon.com.sa</a> بتاريخ 29 ديسمبر 2026.</footer>
+
+<dialog id="qv"><img id="qvimg" alt=""><div class="qv"><div class="brand" id="qvbrand"></div><h3 id="qvname"></h3>
+<div class="price" id="qvprice"></div><p id="qvdesc"></p><p class="ship">توصيل الرياض 1–3 أيام عمل حسب سياسة المتجر</p>
+<a id="qvlink" target="_blank" rel="noopener">عرض المنتج في المتجر الرسمي</a><br><br>
+<button class="cartbtn" id="qvadd">أضف إلى السلة التجريبية</button> <button class="cartbtn" onclick="document.getElementById('qv').close()">إغلاق</button></div></dialog>
+
+<aside id="drawer"><h3>سلة تجريبية</h3><div id="items"></div><hr><div class="row"><b>المجموع</b><b id="total">0 ر.س</b></div>
+<p style="font-size:13px;color:#6b6252">للعرض فقط — الشراء الحقيقي من المتجر الرسمي. تكلفة الشحن تُحسب عند الدفع كما في متجركم.</p>
+<button class="cartbtn" onclick="toggleCart()">إغلاق</button></aside>
+
+<script>
+const IMG="https://papillon.com.sa/cdn/shop/files/";
+const P=[
+{n:"TOLA Misk Begum 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_s5g96js5g96js5g9.jpg?v=1793005830",h:"tola-misk-begum-60-ml",d:"عطر TOLA بحجم 60 مل يمزج التراث بالحداثة في قصة عطرية راقية."},
+{n:"TOLA Alhada 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_3dvj283dvj283dvj.jpg?v=1793006404",h:"tola-alhada-60-ml",d:"عطر TOLA بحجم 60 مل، رحلة عبر الزمن والفن بروح فاخرة."},
+{n:"TOLA Seba 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_2q88ds2q88ds2q88.jpg?v=1793005284",h:"tola-seba-60-ml",d:"عطر TOLA بحجم 60 مل يعكس الفن والتاريخ والعمق العاطفي."},
+{n:"TOLA Gulnaz 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_ytdsa5ytdsa5ytds.jpg?v=1793005390",h:"tola-gulnaz-60-ml",d:"«غلناز» بمعنى رشاقة الزهر، عطر TOLA بحجم 60 مل."},
+{n:"TOLA Bishra 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_at2ojyat2ojyat2o.jpg?v=1793005627",h:"tola-bishra-60-ml",d:"«بشرى» عطر TOLA بحجم 60 مل، سرد عطري معبّر."},
+{n:"TOLA Anbar 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_1vrbyc1vrbyc1vrb.jpg?v=1793006219",h:"tola-anbar-60-ml",d:"عطر TOLA بحجم 60 مل بقصة عمق وتميّز."},
+{n:"TOLA Amaya 60 ml",c:"perfume",p:890,img:"Gemini_Generated_Image_738oz5738oz5738o.jpg?v=1793006527",h:"tola-amaya-60-ml",d:"عطر TOLA بحجم 60 مل يجمع التراث بالتعبير المعاصر."},
+{n:"TOLA Bukhoor Powdery",c:"home",p:745,img:"Screenshot_2025-09-25_165635_1758808635466_1758808640_1_1cd12b9f-a74e-4ee4-bcc7-dd6b5d3f9aec.png?v=1793020599",h:"tola-bukhoor-powdery",d:"بخور TOLA البودري، عبوة مصممة لإعادة الاستخدام كعبوة تعبئة."},
+{n:"TOLA Bukhoor Oriental",c:"home",p:745,img:"Screenshot_2025-09-25_165428_1758808513216_1758808527_1_d2d8a93c-b0c6-4df6-af13-0d8fdaa1e103.png?v=1793020668",h:"tola-bukhoor-oriental",d:"بخور TOLA الشرقي، مصمم لإعادة التعبئة."},
+{n:"TOLA Gift Set Powdery",c:"gift",p:1590,img:"Screenshot_2025-09-25_170016_1758810384582_1758810397_1_b9c527b9-696a-4ec1-99aa-f5b6d7bd4959.png?v=1768121875",h:"tola-gift-set-powdery",d:"مجموعة هدايا: عطر 60 مل + معطر منزل ومفروشات 500 مل + بخور بودري."},
+{n:"TOLA Burner Set",c:"gift",p:1590,img:"Screenshot_2025-09-25_172541_1758810525639_1758810549_1_902e01f3-3c22-4607-897e-81fcc20bf1a4.png?v=1793020488",h:"tola-burner-set",d:"طقم مبخرة للبخور والعود وزيت العطر والشموع."}];
+const cats=[["all","الكل"],["perfume","عطور"],["home","بخور ومنزل"],["gift","هدايا"]];
+let cart=[];
+const fmt=n=>n.toLocaleString("en-US")+" ر.س";
+function render(f="all"){document.getElementById("grid").innerHTML=P.map((x,i)=>({x,i})).filter(o=>f==="all"||o.x.c===f).map(({x,i})=>
+`<article class="card"><img loading="lazy" src="${IMG+x.img}" alt="${x.n}"><div class="b"><div class="brand">TOLA</div>
+<div class="name">${x.n}</div><div class="price">${fmt(x.p)}</div><div class="ship">توصيل الرياض 1–3 أيام عمل</div>
+<button onclick="quick(${i})">عرض سريع</button></div></article>`).join("")}
+document.getElementById("filters").innerHTML=cats.map(([k,v],i)=>`<button class="${i?'':'on'}" onclick="filt(this,'${k}')">${v}</button>`).join("");
+function filt(b,k){document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");render(k)}
+function quick(i){const x=P[i];qvimg.src=IMG+x.img;qvbrand.textContent="TOLA";qvname.textContent=x.n;qvprice.textContent=fmt(x.p);
+qvdesc.textContent=x.d;qvlink.href="https://papillon.com.sa/products/"+x.h;qvadd.onclick=()=>{add(i);document.getElementById("qv").close()};
+document.getElementById("qv").showModal()}
+function add(i){cart.push(P[i]);draw()}
+function draw(){count.textContent=cart.length;items.innerHTML=cart.map(x=>`<div class="row"><span>${x.n}</span><span>${fmt(x.p)}</span></div>`).join("")||"السلة فارغة";
+total.textContent=fmt(cart.reduce((s,x)=>s+x.p,0))}
+function toggleCart(){document.getElementById("drawer").classList.toggle("open")}
+render();draw();
+</script></body></html>
